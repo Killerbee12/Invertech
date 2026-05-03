@@ -1,0 +1,24 @@
+* source LDR
+V_V1         VCC 0 5Vdc
+V_V2         0 VEE 5Vdc
+R_R1         N00269 VREF  100 TC=0,0 
+R_R2         N00265 VREF  100 TC=0,0 
+R_R3         0 N00265  100 TC=0,0 
+X_U1         N00269 N06485 VCC VEE N01549 uA741
+X_U2         N00265 N06492 VCC VEE N01556 uA741
+C_C1         VEE 0  1n  TC=0,0 
+C_C2         VEE 0  1n  TC=0,0 
+C_C3         VCC 0  1n  TC=0,0 
+C_C4         VCC 0  1n  TC=0,0 
+R_R4         N06485 N01549  10k TC=0,0 
+R_R5         N06492 N01556  10k TC=0,0 
+R_R6         N01556 N09712  10k TC=0,0 
+R_R7         N01549 N10055  10k TC=0,0 
+R_RTD         0 N00269  138.5 TC=0,0 
+R_RG         N06492 N06485  2.8k TC=0,0 
+X_U3         N10055 N09712 VCC VEE N09874 uA741
+R_R9         N09712 N09874  10k TC=0,0 
+C_C6         VCC 0  1n  TC=0,0 
+R_R8         N10055 0  10k TC=0,0 
+C_C5         VEE 0  1n  TC=0,0 
+V_V4         VREF 0 5Vdc

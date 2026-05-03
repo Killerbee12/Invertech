@@ -1,0 +1,225 @@
+
+**** 03/26/25 13:21:21 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-bias"  [ C:\universidad\ISE\InverTech_ISE_B2\SIM_CONSUMO\consumo-pspicefiles\schematic1\bias.sim ] 
+
+
+ ****     CIRCUIT DESCRIPTION
+
+
+******************************************************************************
+
+
+
+
+** Creating circuit file "bias.cir" 
+** WARNING: THIS AUTOMATICALLY GENERATED FILE MAY BE OVERWRITTEN BY SUBSEQUENT SIMULATIONS
+
+*Libraries: 
+* Profile Libraries :
+* Local Libraries :
+* From [PSPICE NETLIST] section of C:\Users\jucho\AppData\Roaming\SPB_Data\cdssetup\OrCAD_PSpice\17.2.0\PSpice.ini file:
+.lib "nomd.lib" 
+
+*Analysis directives: 
+.OPTIONS ADVCONV
+.PROBE64 V(alias(*)) I(alias(*)) W(alias(*)) D(alias(*)) NOISE(alias(*)) 
+.INC "..\SCHEMATIC1.net" 
+
+
+
+**** INCLUDING SCHEMATIC1.net ****
+* source CONSUMO
+X_U1         N14772 N14634 VCC VEE N14652 OP-07
+X_U2         0 N14721 VCC VEE N14700 OP-07
+X_U3         N14704 N14656 VCC VEE VOUT OP-07
+R_Rg         N14721 N14634  1.96k TC=0,0 
+R_R3         N14652 N14634  100k TC=0,0 
+R_R4         N14700 N14721  100k TC=0,0 
+R_R5         N14704 N14700  100k TC=0,0 
+R_R6         N14656 N14652  100k TC=0,0 
+R_R7         VOUT N14656  100k TC=0,0 
+R_R8         0 N14704  100k TC=0,0 
+V_V1         VCC 0 9
+V_V2         0 VEE 9
+C_C1         VCC 0  1n  TC=0,0 
+C_C2         VEE 0  1n  TC=0,0 
+C_C3         VCC 0  1n  TC=0,0 
+C_C4         VEE 0  1n  TC=0,0 
+C_C5         VCC 0  1n  TC=0,0 
+C_C6         VEE 0  1n  TC=0,0 
+V_Vshunt         0 N14772 2.3148mV
+
+**** RESUMING bias.cir ****
+.END
+
+**** 03/26/25 13:21:21 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-bias"  [ C:\universidad\ISE\InverTech_ISE_B2\SIM_CONSUMO\consumo-pspicefiles\schematic1\bias.sim ] 
+
+
+ ****     Diode MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               X_U1.dx         X_U1.dy         X_U2.dx         X_U2.dy         
+          IS  800.000000E-18  800.000000E-18  800.000000E-18  800.000000E-18 
+          RS    1               1.000000E-03    1               1.000000E-03 
+         CJO                   10.000000E-12                   10.000000E-12 
+
+
+               X_U3.dx         X_U3.dy         
+          IS  800.000000E-18  800.000000E-18 
+          RS    1               1.000000E-03 
+         CJO                   10.000000E-12 
+
+
+**** 03/26/25 13:21:21 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-bias"  [ C:\universidad\ISE\InverTech_ISE_B2\SIM_CONSUMO\consumo-pspicefiles\schematic1\bias.sim ] 
+
+
+ ****     BJT MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               X_U1.qx         X_U2.qx         X_U3.qx         
+               NPN             NPN             NPN             
+       LEVEL    1               1               1            
+          IS  800.000000E-18  800.000000E-18  800.000000E-18 
+          BF    3.000000E+03    3.000000E+03    3.000000E+03 
+          NF    1               1               1            
+          BR    1               1               1            
+          NR    1               1               1            
+         ISS    0               0               0            
+          RE    0               0               0            
+          RC    0               0               0            
+         CJE    0               0               0            
+         VJE     .75             .75             .75         
+         CJC    0               0               0            
+         VJC     .75             .75             .75         
+         MJC     .33             .33             .33         
+        XCJC    1               1               1            
+         CJS    0               0               0            
+         VJS     .75             .75             .75         
+          KF    0               0               0            
+          AF    1               1               1            
+          CN    2.42            2.42            2.42         
+           D     .87             .87             .87         
+
+
+**** 03/26/25 13:21:21 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-bias"  [ C:\universidad\ISE\InverTech_ISE_B2\SIM_CONSUMO\consumo-pspicefiles\schematic1\bias.sim ] 
+
+
+ ****     SMALL SIGNAL BIAS SOLUTION       TEMPERATURE =   27.000 DEG C
+
+
+******************************************************************************
+
+
+
+ NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE
+
+
+(  VCC)    9.0000  (  VEE)   -9.0000  ( VOUT)     .2385  (N14634)    -.0023     
+
+(N14652)    -.1203 (N14656)     .0590 (N14700)     .1182 (N14704)     .0590     
+
+(N14721) 49.56E-09 (N14772)    -.0023 (X_U1.6) 2.726E-06 (X_U1.7)    -.1204     
+
+(X_U1.8)    -.1204 (X_U1.9)    0.0000 (X_U2.6)-2.677E-06 (X_U2.7)     .1182     
+
+(X_U2.8)     .1182 (X_U2.9)    0.0000 (X_U3.6)-5.398E-06 (X_U3.7)     .2385     
+
+(X_U3.8)     .2385 (X_U3.9)    0.0000 (X_U1.10)    -.5731                       
+
+(X_U1.11)    8.9736                   (X_U1.12)    8.9736                       
+
+(X_U1.13)    -.5724                   (X_U1.14)    -.5724                       
+
+(X_U1.53)    8.0000                   (X_U1.54)   -8.0000                       
+
+(X_U1.90)    -.0030                   (X_U1.91)   30.0000                       
+
+(X_U1.92)  -30.0000                   (X_U1.99)    0.0000                       
+
+(X_U2.10)    -.5708                   (X_U2.11)    8.9736                       
+
+(X_U2.12)    8.9736                   (X_U2.13)    -.5701                       
+
+(X_U2.14)    -.5701                   (X_U2.53)    8.0000                       
+
+(X_U2.54)   -8.0000                   (X_U2.90)     .0018                       
+
+(X_U2.91)   30.0000                   (X_U2.92)  -30.0000                       
+
+(X_U2.99)    0.0000                   (X_U3.10)    -.5117                       
+
+(X_U3.11)    8.9735                   (X_U3.12)    8.9735                       
+
+(X_U3.13)    -.5111                   (X_U3.14)    -.5111                       
+
+(X_U3.53)    8.0000                   (X_U3.54)   -8.0000                       
+
+(X_U3.90)     .0018                   (X_U3.91)   30.0000                       
+
+(X_U3.92)  -30.0000                   (X_U3.99)    0.0000                   
+
+
+
+
+    VOLTAGE SOURCE CURRENTS
+    NAME         CURRENT
+
+    V_V1        -4.507E-03
+    V_V2        -4.507E-03
+    V_Vshunt     9.881E-10
+    X_U1.vb      2.726E-11
+    X_U1.vc      8.121E-12
+    X_U1.ve      8.975E-12
+    X_U1.vlim   -2.973E-06
+    X_U1.vlp    -3.000E-11
+    X_U1.vln    -3.000E-11
+    X_U2.vb     -2.677E-11
+    X_U2.vc      7.883E-12
+    X_U2.ve      9.214E-12
+    X_U2.vlim    1.773E-06
+    X_U2.vlp    -3.000E-11
+    X_U2.vln    -3.001E-11
+    X_U3.vb     -5.398E-11
+    X_U3.vc      7.762E-12
+    X_U3.ve      9.334E-12
+    X_U3.vlim    1.794E-06
+    X_U3.vlp    -3.000E-11
+    X_U3.vln    -3.001E-11
+
+    TOTAL POWER DISSIPATION   8.11E-02  WATTS
+
+
+
+          JOB CONCLUDED
+
+**** 03/26/25 13:21:21 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-bias"  [ C:\universidad\ISE\InverTech_ISE_B2\SIM_CONSUMO\consumo-pspicefiles\schematic1\bias.sim ] 
+
+
+ ****     JOB STATISTICS SUMMARY
+
+
+******************************************************************************
+
+
+
+  Total job time (using Solver 1)   =         .03
+

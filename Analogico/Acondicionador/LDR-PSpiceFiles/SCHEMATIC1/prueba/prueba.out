@@ -1,0 +1,232 @@
+
+**** 03/25/25 14:14:20 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-prueba"  [ C:\Users\mrtor\OneDrive\Escritorio\Circuito puente\ldr-pspicefiles\schematic1\prueba.sim ] 
+
+
+ ****     CIRCUIT DESCRIPTION
+
+
+******************************************************************************
+
+
+
+
+** Creating circuit file "prueba.cir" 
+** WARNING: THIS AUTOMATICALLY GENERATED FILE MAY BE OVERWRITTEN BY SUBSEQUENT SIMULATIONS
+
+*Libraries: 
+* Profile Libraries :
+* Local Libraries :
+* From [PSPICE NETLIST] section of C:\SPB_DATA\cdssetup\OrCAD_PSpice\17.2.0\PSpice.ini file:
+.lib "nomd.lib" 
+
+*Analysis directives: 
+.TRAN  0 20ms 0 20us 
+.OPTIONS ADVCONV
+.PROBE64 V(alias(*)) I(alias(*)) W(alias(*)) D(alias(*)) NOISE(alias(*)) 
+.INC "..\SCHEMATIC1.net" 
+
+
+
+**** INCLUDING SCHEMATIC1.net ****
+* source LDR
+V_V1         VCC 0 5Vdc
+V_V2         0 VEE 5Vdc
+R_R1         N00269 VREF  100 TC=0,0 
+R_R2         N00265 VREF  100 TC=0,0 
+R_R3         0 N00265  100 TC=0,0 
+X_U1         N00269 N06485 VCC VEE N01549 uA741
+X_U2         N00265 N06492 VCC VEE N01556 uA741
+C_C1         VEE 0  1n  TC=0,0 
+C_C2         VEE 0  1n  TC=0,0 
+C_C3         VCC 0  1n  TC=0,0 
+C_C4         VCC 0  1n  TC=0,0 
+R_R4         N06485 N01549  10k TC=0,0 
+R_R5         N06492 N01556  10k TC=0,0 
+R_R6         N01556 N09712  10k TC=0,0 
+R_R7         N01549 N10055  10k TC=0,0 
+R_RTD         0 N00269  138.5 TC=0,0 
+R_RG         N06492 N06485  2.8k TC=0,0 
+X_U3         N10055 N09712 VCC VEE N09874 uA741
+R_R9         N09712 N09874  10k TC=0,0 
+C_C6         VCC 0  1n  TC=0,0 
+R_R8         N10055 0  10k TC=0,0 
+C_C5         VEE 0  1n  TC=0,0 
+V_V4         VREF 0 5Vdc
+
+**** RESUMING prueba.cir ****
+.END
+
+**** 03/25/25 14:14:20 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-prueba"  [ C:\Users\mrtor\OneDrive\Escritorio\Circuito puente\ldr-pspicefiles\schematic1\prueba.sim ] 
+
+
+ ****     Diode MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               X_U1.dx         X_U1.dy         X_U2.dx         X_U2.dy         
+          IS  800.000000E-18  800.000000E-18  800.000000E-18  800.000000E-18 
+          RS    1               1.000000E-03    1               1.000000E-03 
+         CJO                   10.000000E-12                   10.000000E-12 
+
+
+               X_U3.dx         X_U3.dy         
+          IS  800.000000E-18  800.000000E-18 
+          RS    1               1.000000E-03 
+         CJO                   10.000000E-12 
+
+
+**** 03/25/25 14:14:20 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-prueba"  [ C:\Users\mrtor\OneDrive\Escritorio\Circuito puente\ldr-pspicefiles\schematic1\prueba.sim ] 
+
+
+ ****     BJT MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               X_U1.qx         X_U2.qx         X_U3.qx         
+               NPN             NPN             NPN             
+       LEVEL    1               1               1            
+          IS  800.000000E-18  800.000000E-18  800.000000E-18 
+          BF   93.75           93.75           93.75         
+          NF    1               1               1            
+          BR    1               1               1            
+          NR    1               1               1            
+         ISS    0               0               0            
+          RE    0               0               0            
+          RC    0               0               0            
+         CJE    0               0               0            
+         VJE     .75             .75             .75         
+         CJC    0               0               0            
+         VJC     .75             .75             .75         
+         MJC     .33             .33             .33         
+        XCJC    1               1               1            
+         CJS    0               0               0            
+         VJS     .75             .75             .75         
+          KF    0               0               0            
+          AF    1               1               1            
+          CN    2.42            2.42            2.42         
+           D     .87             .87             .87         
+
+
+**** 03/25/25 14:14:20 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-prueba"  [ C:\Users\mrtor\OneDrive\Escritorio\Circuito puente\ldr-pspicefiles\schematic1\prueba.sim ] 
+
+
+ ****     INITIAL TRANSIENT SOLUTION       TEMPERATURE =   27.000 DEG C
+
+
+******************************************************************************
+
+
+
+ NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE
+
+
+(  VCC)    5.0000  (  VEE)   -5.0000  ( VREF)    5.0000  (N00265)    2.5000     
+
+(N00269)    2.9036 (N01549)    4.3455 (N01556)    1.0595 (N06485)    2.9035     
+
+(N06492)    2.4999 (N09712)    2.1723 (N09874)    3.2858 (N10055)    2.1723     
+
+(X_U1.6)-414.7E-06 (X_U1.7)    4.3635 (X_U1.8)    4.3635 (X_U1.9)    0.0000     
+
+(X_U2.6)-96.21E-06 (X_U2.7)    1.0468 (X_U2.8)    1.0468 (X_U2.9)    0.0000     
+
+(X_U3.6)-311.3E-06 (X_U3.7)    3.2914 (X_U3.8)    3.2914 (X_U3.9)    0.0000     
+
+(X_U1.10)    2.2953                   (X_U1.11)    4.9598                       
+
+(X_U1.12)    4.9597                   (X_U1.13)    2.3093                       
+
+(X_U1.14)    2.3094                   (X_U1.53)    4.0000                       
+
+(X_U1.54)   -4.0000                   (X_U1.90)     .3615                       
+
+(X_U1.91)   40.0000                   (X_U1.92)  -40.0000                       
+
+(X_U1.99)    0.0000                   (X_U2.10)    1.8918                       
+
+(X_U2.11)    4.9599                   (X_U2.12)    4.9598                       
+
+(X_U2.13)    1.9058                   (X_U2.14)    1.9059                       
+
+(X_U2.53)    4.0000                   (X_U2.54)   -4.0000                       
+
+(X_U2.90)    -.2553                   (X_U2.91)   40.0000                       
+
+(X_U2.92)  -40.0000                   (X_U2.99)    0.0000                       
+
+(X_U3.10)    1.5642                   (X_U3.11)    4.9599                       
+
+(X_U3.12)    4.9599                   (X_U3.13)    1.5782                       
+
+(X_U3.14)    1.5782                   (X_U3.53)    4.0000                       
+
+(X_U3.54)   -4.0000                   (X_U3.90)     .1114                       
+
+(X_U3.91)   40.0000                   (X_U3.92)  -40.0000                       
+
+(X_U3.99)    0.0000                   
+
+
+
+
+    VOLTAGE SOURCE CURRENTS
+    NAME         CURRENT
+
+    V_V1        -1.697E-03
+    V_V2        -1.697E-03
+    V_V4        -4.596E-02
+    X_U1.vb     -4.147E-09
+    X_U1.vc     -5.061E-10
+    X_U1.ve      8.894E-12
+    X_U1.vlim    3.615E-04
+    X_U1.vlp    -3.964E-11
+    X_U1.vln    -4.037E-11
+    X_U2.vb     -9.621E-10
+    X_U2.vc      2.941E-12
+    X_U2.ve      5.608E-12
+    X_U2.vlim   -2.553E-04
+    X_U2.vlp    -4.026E-11
+    X_U2.vln    -3.975E-11
+    X_U3.vb     -3.113E-09
+    X_U3.vc      7.150E-13
+    X_U3.ve      7.834E-12
+    X_U3.vlim    1.114E-04
+    X_U3.vlp    -3.989E-11
+    X_U3.vln    -4.012E-11
+
+    TOTAL POWER DISSIPATION   2.47E-01  WATTS
+
+
+
+          JOB CONCLUDED
+
+**** 03/25/25 14:14:20 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-prueba"  [ C:\Users\mrtor\OneDrive\Escritorio\Circuito puente\ldr-pspicefiles\schematic1\prueba.sim ] 
+
+
+ ****     JOB STATISTICS SUMMARY
+
+
+******************************************************************************
+
+
+
+  Total job time (using Solver 1)   =         .30
+

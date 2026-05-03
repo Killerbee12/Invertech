@@ -1,0 +1,98 @@
+<html><head><title>Registro de Medidas</title>
+<script language=JavaScript type="text/javascript" src="xml_http.js"></script>
+<script language=JavaScript type="text/javascript">
+// Define URL and refresh timeout
+var formUpdate = new periodicObj("week_aver.cgx", 1000);
+
+function formatTimestamp(timestamp) {
+  // Formatear la marca de tiempo si es necesario
+  return timestamp; // Puedes implementar formato de fecha aquí
+}
+
+function plotWeekAverage() {
+  var rawData = document.getElementById("average").value;
+  var measures = rawData.split('\n');
+  var tableHTML = '<table style="width:100%; border-collapse: collapse;">';
+  
+  // Encabezado de la tabla
+  tableHTML += '<tr style="background-color: #f2f2f2;">';
+  tableHTML += '<th style="padding: 8px; border: 1px solid #ddd;">Fecha/Hora</th>';
+  tableHTML += '<th style="padding: 8px; border: 1px solid #ddd;">Temperatura</th>';
+  tableHTML += '<th style="padding: 8px; border: 1px solid #ddd;">Humedad</th>';
+  tableHTML += '<th style="padding: 8px; border: 1px solid #ddd;">Luminosidad</th>';
+  tableHTML += '</tr>';
+  
+  // Filas de datos
+  measures.forEach(function(measure) {
+    if(measure.trim() !== '') {
+      var cols = measure.split(',');
+      tableHTML += '<tr style="border: 1px solid #ddd;">';
+      tableHTML += '<td style="padding: 8px; border: 1px solid #ddd;">' + formatTimestamp(cols[0]) + '</td>';
+      tableHTML += '<td style="padding: 8px; border: 1px solid #ddd; text-align: center;">' + cols[1] + ' °C</td>';
+      tableHTML += '<td style="padding: 8px; border: 1px solid #ddd; text-align: center;">' + cols[2] + ' %</td>';
+      tableHTML += '<td style="padding: 8px; border: 1px solid #ddd; text-align: center;">' + cols[3] + ' lux</td>';
+      tableHTML += '</tr>';
+    }
+  });
+  
+  tableHTML += '</table>';
+  document.getElementById("measuresTable").innerHTML = tableHTML;
+}
+
+function periodicUpdateWA() {
+  updateMultiple(formUpdate, plotWeekAverage);
+  setTimeout(periodicUpdateWA, formUpdate.period);
+}
+
+// Iniciar actualización
+periodicUpdateWA();
+</script>
+<style>
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  .measures-container {
+    max-height: 500px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    margin-top: 20px;
+  }
+  .refresh-info {
+    text-align: right;
+    font-size: 0.8em;
+    color: #666;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+
+<!-- Incluir cabecera común -->
+i pg_header.inc
+
+<div class="container">
+  <h2 align="center" style="color:#228B22"><br>Registro Histórico del Invernadero</h2>
+  
+  <div class="refresh-info">Actualizando cada segundo...</div>
+  
+  <form action="week_aver.cgi" method="post" name="wka">
+    <input type="hidden" value="rtm" name="pg">
+    
+    <div class="measures-container" id="measuresTable">
+      <!-- La tabla se generará dinámicamente con JavaScript -->
+      <p>Cargando datos...</p>
+    </div>
+    
+    <input type="hidden" readonly size="100" id="average" value="%s">
+  </form>
+  
+  <div style="text-align: center; margin-top: 20px;">
+    <input type="button" value="Volver al Panel Principal" 
+           onClick="window.location.href='/index.htm'"
+           style="background-color: #228B22; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">
+  </div>
+</div>
+
+<!-- Incluir pie de página común -->
+i pg_footer.inc

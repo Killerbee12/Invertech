@@ -1,0 +1,20 @@
+* source CONSUMO
+X_U1         N14772 N14634 VCC VEE N14652 OP-07
+X_U2         0 N14721 VCC VEE N14700 OP-07
+X_U3         N14704 N14656 VCC VEE VOUT OP-07
+R_Rg         N14721 N14634  1.96k TC=0,0 
+R_R3         N14652 N14634  100k TC=0,0 
+R_R4         N14700 N14721  100k TC=0,0 
+R_R5         N14704 N14700  100k TC=0,0 
+R_R6         N14656 N14652  100k TC=0,0 
+R_R7         VOUT N14656  100k TC=0,0 
+R_R8         0 N14704  100k TC=0,0 
+V_V1         VCC 0 9
+V_V2         0 VEE 9
+C_C1         VCC 0  1n  TC=0,0 
+C_C2         VEE 0  1n  TC=0,0 
+C_C3         VCC 0  1n  TC=0,0 
+C_C4         VEE 0  1n  TC=0,0 
+C_C5         VCC 0  1n  TC=0,0 
+C_C6         VEE 0  1n  TC=0,0 
+V_Vshunt         0 N14772 2.3148mV

@@ -1,0 +1,66 @@
+<html><head><title>Registro de Medidas</title>
+<script language=JavaScript type="text/javascript" src="xml_http.js"></script>
+<script language=JavaScript type="text/javascript">
+// Define URL and refresh timeout (ajustado a 5 segundos para menos carga)
+var formUpdate = new periodicObj("week_aver.cgx", 5000);
+
+function updateMeasures() {
+  var rawData = document.getElementById("average").value;
+  // Limpiar y formatear los datos para mostrar exactamente como están
+  var measures = rawData.split('|||'); // Usamos un separador especial
+  
+  var measuresHTML = '';
+  for(var i = 0; i < measures.length; i++) {
+    if(measures[i].trim() !== '') {
+      measuresHTML += '<div style="padding: 5px; border-bottom: 1px solid #eee; font-family: monospace;">';
+      measuresHTML += measures[i];
+      measuresHTML += '</div>';
+    }
+  }
+  
+  document.getElementById("measuresContainer").innerHTML = measuresHTML;
+}
+
+function periodicUpdateWA() {
+  updateMultiple(formUpdate, updateMeasures);
+  setTimeout(periodicUpdateWA, formUpdate.period);
+}
+
+// Iniciar actualización
+window.onload = periodicUpdateWA;
+</script>
+</head>
+
+<!-- Incluir cabecera común -->
+i pg_header.inc
+
+<h2 align="center" style="color:#228B22"><br>Registro del Invernadero</h2>
+
+<form action="week_aver.cgi" method="post" name="wka">
+<input type="hidden" value="rtm" name="pg">
+
+<div style="width: 99%; margin: 0 auto; border: 1px solid #228B22; background-color: #f9f9f9;">
+  <div style="background-color: #228B22; color: white; padding: 8px;">
+    <strong>Histórico de medidas (últimas 20 registros)</strong>
+  </div>
+  
+  <!-- Contenedor para las medidas -->
+  <div id="measuresContainer" style="height: 400px; overflow-y: auto; padding: 5px;">
+    <!-- Las medidas se cargarán aquí dinámicamente -->
+    Cargando datos del invernadero...
+  </div>
+</div>
+
+<!-- Campo oculto con los datos (será llenado por el CGI) -->
+<input type="hidden" readonly id="average" value="%s">
+
+</form>
+
+<div style="text-align: center; margin-top: 15px;">
+  <input type="button" value="Volver al Panel" 
+         onClick="window.location.href='/index.htm'"
+         style="background-color: #228B22; color: white; padding: 8px 15px; border: none; border-radius: 4px; cursor: pointer;">
+</div>
+
+<!-- Incluir pie de página común -->
+i pg_footer.inc

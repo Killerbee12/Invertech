@@ -1,0 +1,57 @@
+
+**** 03/25/25 12:39:11 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-bias"  [ c:\universidad\ise\b2_invertech\sim_consumo\consumo-pspicefiles\schematic1\bias.sim ] 
+
+
+ ****     CIRCUIT DESCRIPTION
+
+
+******************************************************************************
+
+
+
+
+** Creating circuit file "bias.cir" 
+** WARNING: THIS AUTOMATICALLY GENERATED FILE MAY BE OVERWRITTEN BY SUBSEQUENT SIMULATIONS
+
+*Libraries: 
+* Profile Libraries :
+* Local Libraries :
+* From [PSPICE NETLIST] section of C:\Users\jucho\AppData\Roaming\SPB_Data\cdssetup\OrCAD_PSpice\17.2.0\PSpice.ini file:
+.lib "nomd.lib" 
+
+*Analysis directives: 
+.OPTIONS ADVCONV
+.PROBE64 V(alias(*)) I(alias(*)) W(alias(*)) D(alias(*)) NOISE(alias(*)) 
+.INC "..\SCHEMATIC1.net" 
+
+
+
+**** INCLUDING SCHEMATIC1.net ****
+* source CONSUMO
+X_U1         N14772 N14634 VCC VEE N14652 OP-07
+X_U2         N14779 N14721 VCC VEE N14700 OP-07
+X_U3         N14704 N14656 VCC VEE VOUT OP-07
+R_R2         N14721 N14634  769,23 TC=0,0 
+--------------------------------$
+ERROR(ORPSIM-16015): Unknown parameter.
+R_R3         N14652 N14634  25k TC=0,0 
+R_R4         N14700 N14721  25k TC=0,0 
+R_R5         N14704 N14700  25k TC=0,0 
+R_R6         N14656 N14652  25k TC=0,0 
+R_R7         VOUT N14656  25k TC=0,0 
+R_R8         0 N14704  25k TC=0,0 
+V_V1         VCC 0 9
+V_V2         0 VEE 9
+C_C1         VCC 0  1n  TC=0,0 
+C_C2         VEE 0  1n  TC=0,0 
+C_C3         VCC 0  1n  TC=0,0 
+C_C4         VEE 0  1n  TC=0,0 
+C_C5         VCC 0  1n  TC=0,0 
+C_C6         VEE 0  1n  TC=0,0 
+V_Vshunt         N14772 N14779 50mV
+
+**** RESUMING bias.cir ****
+.END
+

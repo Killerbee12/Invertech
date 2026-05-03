@@ -1,0 +1,26 @@
+Drill report for Alim_consumo.kicad_pcb
+Created on 14/04/2025 17:40:54
+
+Copper Layer Stackup:
+    =============================================================
+    L1 :  F.Cu                      front
+    L2 :  B.Cu                      back
+
+
+Drill file 'Alim_consumo-PTH.drl' contains
+    plated through holes:
+    =============================================================
+    T1  0,500mm  0,0197"  (14 holes)
+    T2  0,800mm  0,0315"  (69 holes)
+    T3  0,900mm  0,0354"  (2 holes)
+    T4  1,100mm  0,0433"  (3 holes)
+    T5  1,300mm  0,0512"  (7 holes)
+
+    Total plated holes count 95
+
+
+Drill file 'Alim_consumo-NPTH.drl' contains
+    unplated through holes:
+    =============================================================
+
+    Total unplated holes count 0
