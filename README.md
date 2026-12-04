@@ -130,6 +130,21 @@ The embedded HTTP server exposes real-time telemetry, power profiling, and persi
 
 ---
 
+## Quick Navigation Guide (Where to Find Everything)
+
+Use this table to jump straight to the exact code, hardware schematics, captures, or documentation you want to review:
+
+| If you want to inspect... | Go directly to... | Key Files |
+| :--- | :--- | :--- |
+| **Final Integrated Master & Slave Firmware** | `Proyecto_final_versiones/MASTERandSLAVE_Final.v11.1Previaentrega/` | `PRINC_MASTER/` (`Principal_Master.c`, `HTTP_Server.c`, `AT24C256.c`, `rfid.c`, `Thlcd.c`, `uart.c`), `PRINC_SLAVE/` (`slave.c`, `com.c`, `lowmode.c`, `bme680.c`, `bh1750.c`, `hcsr04.c`) |
+| **Custom Analog PCBs & PSpice Simulations** | `Analogico/` | `PCBs/Consumo_Alimentacion/`, `PCBs/RTD/`, `SIM_CONSUMO/consumo.dsn`, `Acondicionador/LDR.DSN` |
+| **Embedded Web Interface (CGI / AJAX)** | `WEB/WEB_IMPLEMENTADA_CONMEM/Web/` | `index.htm`, `rtm.cgi`, `consumption.cgi`, `week_aver.cgi`, `rtc.cgi`, `xml_http.js` |
+| **Logic Analyzer Debugging Traces** | `Pulse_view_depuracion/` | `modo_presencial.sr`, `modo_web.sr`, `capturascom.sr` (open with Sigrok PulseView) |
+| **Complete Engineering Report & Slides** | Repository root / `Documentacion/` | `InverTech_ISE_M2.pdf`, `PresentacionFinal_InverTech - ISE.pdf`, `Conexiones STM-MBED.xlsx` |
+| **Standalone Sensor & Low-Power Unit Tests** | `Sensores_externos/` & `Bajo_consumo/` | `BME660/`, `BH1750/`, `HC-SR04/`, `RFID/`, `AT24C256/`, `RTC_SNTP/`, `Low_Power/lowMode.c` |
+
+---
+
 ## Repository Structure
 
 ```text
@@ -155,6 +170,19 @@ Invertech/
 ├── PresentacionFinal_InverTech - ISE.pdf          # Final project defense presentation (PDF)
 └── Conexiones STM-MBED.xlsx                       # Master/Slave STM32F429ZI pinout & wiring matrix
 ```
+
+---
+
+## How to Open & Build
+
+* **Master & Slave Firmware (`Keil µVision 5` + ARM Compiler / CMSIS-RTOS2):**
+  1. Open `Proyecto_final_versiones/MASTERandSLAVE_Final.v11.1Previaentrega/PRINC_MASTER/HTTP_Server.uvprojx` and `.../PRINC_SLAVE/slave.uvprojx` in **Keil µVision**.
+  2. Wire both **STM32F429ZI** boards according to `Conexiones STM-MBED.xlsx` (`USART3 TX ↔ RX`, shared `GND`, and `PB1` hardware wake-up line).
+  3. Build and flash each target via ST-LINK; connect the Master board to Ethernet to access the embedded HTTP dashboard.
+* **Analog Simulations & PCBs (`OrCAD Capture / PSpice`):**
+  1. Open `Analogico/SIM_CONSUMO/consumo.opj` or `Analogico/Acondicionador/LDR.opj` for PSpice simulations, and `Analogico/PCBs/` for the fabricated PCB layouts.
+* **Logic Analyzer Traces (`Sigrok PulseView`):**
+  1. Open any `.sr` capture under `Pulse_view_depuracion/` in **PulseView** to inspect UART3 frames and `PB1` wake-up timing.
 
 ---
 
